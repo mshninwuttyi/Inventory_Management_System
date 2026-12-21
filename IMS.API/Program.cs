@@ -10,8 +10,17 @@ const string CorsPolicy = "Frontend";
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DbConnection")));
+// Locally: User Secrets. In Azure: App Service → Environment variables → Connection strings.
+var connectionString = builder.Configuration.GetConnectionString("DbConnection");
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "Connection string 'DbConnection' is not set. Locally, set it with " +
+        "'dotnet user-secrets set \"ConnectionStrings:DbConnection\" \"...\" --project IMS.API' (see SETUP.md). " +
+        "In Azure, add it under App Service > Environment variables > Connection strings.");
+}
+
+builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));
 
 builder.Services.AddScoped<SuppliersServices>();
 

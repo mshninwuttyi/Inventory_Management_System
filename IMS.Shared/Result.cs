@@ -5,6 +5,8 @@ public enum ResultType
     Success,
     ValidationError,
     NotFound,
+    /// <summary>The action is not allowed in the current state (e.g. editing a submitted PO).</summary>
+    Conflict,
 }
 
 /// <summary>Standard return type for domain services.</summary>
@@ -23,4 +25,7 @@ public class Result<T>
 
     public static Result<T> NotFound(string message = "Data not found.") =>
         new() { Type = ResultType.NotFound, Message = message };
+
+    public static Result<T> Conflict(string message) =>
+        new() { Type = ResultType.Conflict, Message = message };
 }

@@ -23,15 +23,24 @@ cd Inventory_Management_System
 ## 3. Create the database
 
 1. In SSMS, connect to your SQL Server and create a database named `IMS`.
-2. Open and run [`IMS.Database/Scripts/001_Create_Suppliers.sql`](IMS.Database/Scripts/001_Create_Suppliers.sql) against `IMS`.
-3. Run any later scripts in `IMS.Database/Scripts/` in number order.
+2. Run **every** script in [`IMS.Database/Scripts/`](IMS.Database/Scripts/) against `IMS`, **in number order**:
 
-Or from a terminal (Windows login):
+| Script | Creates |
+|---|---|
+| `001_Create_Suppliers.sql` | Suppliers |
+| `002_Create_Products.sql` | Products |
+| `003_Create_PurchaseOrders.sql` | PurchaseOrders, PurchaseOrderItems (needs 001 and 002) |
+
+All scripts are safe to run again: they skip tables that already exist.
+
+Or from a terminal (Windows login), from the repo root:
 
 ```powershell
 sqlcmd -S <SERVER> -E -Q "CREATE DATABASE IMS"
-sqlcmd -S <SERVER> -E -d IMS -i IMS.Database\Scripts\001_Create_Suppliers.sql
+Get-ChildItem IMS.Database\Scripts\*.sql | Sort-Object Name | ForEach-Object { sqlcmd -S <SERVER> -E -d IMS -b -i $_.FullName }
 ```
+
+> Already set up before? Just run the scripts you don't have yet (e.g. 002 and 003). The same applies to Azure SQL when deploying.
 
 ## 4. Set your connection string (User Secrets)
 
@@ -132,3 +141,24 @@ Don't edit files in `IMS.Database/AppDbContextModels/` by hand. They are overwri
 | `IMS.Database` | Generated `AppDbContext` + entities, and SQL scripts |
 | `IMS.Shared` | Shared types (e.g. `Result<T>`) |
 | `ims.web` | React frontend (Vite, Tailwind, shadcn/ui) |
+
+## Features
+
+| Page | URL | What |
+|---|---|---|
+| Purchase orders | `/purchase-orders` | List with search and status filter; create, view, edit (Draft only) |
+| Products | `/products` | Items you order (code, name, unit, default unit price) |
+| Suppliers | `/suppliers` | Companies you order from |
+
+**Purchase order workflow:**
+
+```
+Draft ──Submit──▶ Submitted ──Mark received──▶ Received
+  │                   │
+  └──────Cancel───────┴──▶ Cancelled
+```
+
+- Only **Draft** orders can be edited or deleted. Submitted orders can only be received or cancelled.
+- PO numbers are generated per year: `PO-2026-0001`, `PO-2026-0002`, …
+- Each product can appear once per order; only active suppliers and products can be chosen.
+- Receiving does **not** change stock yet (planned for a later version).

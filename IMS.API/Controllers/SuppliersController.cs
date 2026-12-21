@@ -1,13 +1,11 @@
 using IMS.Domain.Features.Suppliers;
 using IMS.Domain.Features.Suppliers.Models;
-using IMS.Shared;
 using Microsoft.AspNetCore.Mvc;
 
 namespace IMS.API.Controllers;
 
-[ApiController]
 [Route("api/[controller]")]
-public class SuppliersController : ControllerBase
+public class SuppliersController : ApiControllerBase
 {
     private readonly SuppliersServices _service;
 
@@ -52,11 +50,4 @@ public class SuppliersController : ControllerBase
         var result = await _service.DeleteAsync(id);
         return result.IsSuccess ? NoContent() : ToError(result);
     }
-
-    // Maps a failed Result to a ProblemDetails response (same shape as automatic validation errors).
-    private ObjectResult ToError<T>(Result<T> result) => result.Type switch
-    {
-        ResultType.NotFound => Problem(result.Message, statusCode: StatusCodes.Status404NotFound),
-        _ => Problem(result.Message, statusCode: StatusCodes.Status400BadRequest),
-    };
 }

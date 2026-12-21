@@ -1,4 +1,6 @@
 using IMS.Database.AppDbContextModels;
+using IMS.Domain.Features.Products;
+using IMS.Domain.Features.PurchaseOrders;
 using IMS.Domain.Features.Suppliers;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
@@ -23,6 +25,8 @@ if (string.IsNullOrWhiteSpace(connectionString))
 builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));
 
 builder.Services.AddScoped<SuppliersServices>();
+builder.Services.AddScoped<ProductsServices>();
+builder.Services.AddScoped<PurchaseOrdersServices>();
 
 // Allowed origins come from config: localhost in Development, the Static Web App URL in Azure.
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];

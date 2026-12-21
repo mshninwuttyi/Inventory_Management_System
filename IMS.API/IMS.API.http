@@ -1,6 +1,39 @@
 @IMS.API_HostAddress = http://localhost:5141
 
-GET {{IMS.API_HostAddress}}/weatherforecast/
+### List suppliers (optional ?search=)
+GET {{IMS.API_HostAddress}}/api/suppliers
 Accept: application/json
 
-###
+### Get one
+GET {{IMS.API_HostAddress}}/api/suppliers/1
+Accept: application/json
+
+### Create
+POST {{IMS.API_HostAddress}}/api/suppliers
+Content-Type: application/json
+
+{
+  "supplierCode": "SUP-001",
+  "supplierName": "Golden Rice Trading",
+  "contactPerson": "U Aung",
+  "phone": "09-123456789",
+  "email": "sales@goldenrice.example",
+  "address": "Yangon"
+}
+
+### Update
+PUT {{IMS.API_HostAddress}}/api/suppliers/1
+Content-Type: application/json
+
+{
+  "supplierCode": "SUP-001",
+  "supplierName": "Golden Rice Trading Co., Ltd.",
+  "contactPerson": "U Aung",
+  "phone": "09-123456789",
+  "email": "sales@goldenrice.example",
+  "address": "Yangon",
+  "isActive": true
+}
+
+### Delete (soft delete)
+DELETE {{IMS.API_HostAddress}}/api/suppliers/1

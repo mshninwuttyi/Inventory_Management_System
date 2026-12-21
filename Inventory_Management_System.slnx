@@ -3,7 +3,7 @@
   <Project Path="IMS.Database/IMS.Database.csproj" Id="f4d64c49-8b4d-4bf3-8e20-ba8951457d2c" />
   <Project Path="IMS.Domain/IMS.Domain.csproj" Id="37f8e81f-81d9-4f22-8ff6-301e37adb8ba" />
   <Project Path="IMS.Shared/IMS.Shared.csproj" Id="8c75ade1-83d4-4a38-9f53-b83ba848bded" />
-  <Project Path="IMS.Web/ims.web.esproj">
+  <Project Path="ims.web/ims.web.esproj">
     <Build />
     <Deploy />
   </Project>
